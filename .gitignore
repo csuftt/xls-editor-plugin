@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ Platform Gradle Plugin local state
+.intellijPlatform/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 本地内部验证报告（含业务文件名与哈希，不公开）
+验证报告.md

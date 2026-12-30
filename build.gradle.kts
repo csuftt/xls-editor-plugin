@@ -29,13 +29,18 @@ intellijPlatform {
 }
 
 val intellijPlatformPath = providers.gradleProperty("intellijPlatformPath")
-    .orElse("D:/JetBrains/pluginVerifier-ides/IC-2024.2")
+    .orElse(providers.environmentVariable("INTELLIJ_PLATFORM_PATH"))
 val compilerJava = providers.gradleProperty("compilerJava")
 val testJava = providers.gradleProperty("testJava")
 
 dependencies {
     intellijPlatform {
-        local(intellijPlatformPath.get())
+        val localPlatformPath = intellijPlatformPath.orNull
+        if (localPlatformPath != null) {
+            local(localPlatformPath)
+        } else {
+            create("IU", "2026.1.1")
+        }
     }
     implementation("org.apache.poi:poi:5.4.0")
     implementation("org.apache.poi:poi-ooxml:5.4.0")

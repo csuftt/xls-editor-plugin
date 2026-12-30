@@ -35,21 +35,24 @@ gradle compileJava compileTestJava
 gradle buildPlugin
 ```
 
-本机验证使用 IntelliJ Platform 262（本机 IntelliJ IDEA 2026.1.1/JBR 25）编译；Java 源码目标为 17。插件当前版本为 `0.1.9`。平台路径可以通过 Gradle 属性覆盖：
+默认从 JetBrains 仓库解析 IntelliJ Platform 262（IntelliJ IDEA 2026.1.1）依赖；也可以指定本地 IDE 或平台目录，避免重复下载：
 
 ```bash
-gradle buildPlugin -PintellijPlatformPath=D:/JetBrains/pluginVerifier-ides/IC-2024.2
+gradle buildPlugin -PintellijPlatformPath=/path/to/IntelliJ-IDEA
 ```
+
+也可以通过环境变量 `INTELLIJ_PLATFORM_PATH` 指定同一路径。Java 源码目标为 17，`since-build` 为 262，插件当前版本为 `0.1.9`。
 
 生成的插件 ZIP 位于 `build/distributions/`。在 IntelliJ 系列 IDE 中通过 Settings | Plugins | Install Plugin from Disk 安装。当前工程没有 Settings 搜索项，因此构建会跳过可选的 searchable options 生成任务。
 
-本机 Windows 验证需要将 Gradle 构建目录指向 ASCII 路径（例如 `-PbuildDirPath=G:/xls-editor-build`），并将 `compilerJava` 指向 IntelliJ JBR 的 `javac.exe`；否则中文工程路径可能触发 IntelliJ 测试类加载器的 `ClassNotFoundException`。示例：
+在 Windows 上，如果工程路径包含非 ASCII 字符，建议将 Gradle 构建目录指向 ASCII 路径，并将 `compilerJava` 指向 JDK 17+ 的 `javac`；否则可能触发 IntelliJ 测试类加载器的 `ClassNotFoundException`。示例：
 
 ```bash
+IDEA_HOME="/path/to/IntelliJ-IDEA"
 gradle test buildPlugin --no-daemon \
-  -PbuildDirPath=G:/xls-editor-build \
-  -PintellijPlatformPath="D:/Program Files/JetBrains/IntelliJ IDEA 2026.1.1" \
-  -PcompilerJava="D:/Program Files/JetBrains/IntelliJ IDEA 2026.1.1/jbr/bin/javac.exe"
+  -PbuildDirPath="C:/xls-editor-build" \
+  -PintellijPlatformPath="$IDEA_HOME" \
+  -PcompilerJava="$IDEA_HOME/jbr/bin/javac.exe"
 ```
 
 自动化使用临时文件和 Swing 组件测试编辑、切换、保存重开、行列变更与撤销。测试不要求安装插件。安装后的 IDEA 交互和 Excel/WPS 对照需另行验收。

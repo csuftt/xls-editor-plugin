@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.csuftt.xlseditor</id>
     <name>Lightweight XLS Editor</name>
-    <vendor email="dev@csuftt.com">csuftt</vendor>
+    <vendor url="https://github.com/csuftt">csuftt</vendor>
     <description><![CDATA[Reads and edits XLS and XLSX workbooks with multi-sheet support.]]></description>
 
     <depends>com.intellij.modules.platform</depends>
